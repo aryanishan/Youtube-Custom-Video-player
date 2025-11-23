@@ -1,0 +1,81 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui; }
+body { display: flex; justify-content: center; padding: 24px; transition: 0.2s; }
+
+.app {
+  width: 100%;
+  max-width: 900px;
+  padding: 24px;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+h1 { font-size: 1.8rem; }
+
+.theme-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.video-form { display: flex; gap: 8px; margin-bottom: 20px; }
+.video-form input {
+  flex: 1; padding: 12px; border-radius: 8px; border: 1px solid gray;
+}
+.load-btn { padding: 12px 20px; border-radius: 8px; cursor: pointer; }
+
+.player-container {
+  height: 60vh;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex; justify-content: center; align-items: center;
+  margin-bottom: 20px;
+}
+
+#player iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
+}
+
+.controls {
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.controls-row button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#speed-select{
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+#seek-bar { flex: 1; }
+
+/* ---------------- DARK MODE ---------------- */
+body.dark { background: #0f172a; color: #e5e7eb; }
+body.dark .app { background: #020617; border: 1px solid #1f2937; }
+body.dark input, body.dark button, body.dark select { background: #111827; color: #e5e7eb; }
+body.dark .controls { background: #020617; border: 1px solid #1f2937; }
+body.dark .theme-btn { background: #1f2937; color: #e5e7eb; }
+
+/* ---------------- LIGHT MODE ---------------- */
+body:not(.dark) { background: #f2f2f2; color: #222; }
+body:not(.dark) .app { background: white; border: 1px solid #ccc; }
+body:not(.dark) input, body:not(.dark) button, body:not(.dark) select { background: white; color: #222; }
+body:not(.dark) .controls { background: white; border: 1px solid #ccc; }
+body:not(.dark) .theme-btn { background: #ddd; color: #333; }

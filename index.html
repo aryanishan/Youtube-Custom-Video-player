@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YouTube Custom Player</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dark">
+  <div class="app">
+
+    <div class="header">
+      <h1>YouTube Custom Player</h1>
+      <button id="theme-toggle" class="theme-btn">☀ Light Mode</button>
+    </div>
+
+    <form id="video-form" class="video-form">
+      <input type="url" id="video-url" placeholder="Paste any YouTube link..." required />
+      <button type="submit" class="load-btn">Load Video</button>
+    </form>
+
+    <div id="player-container" class="player-container">
+      <div id="player"></div>
+    </div>
+
+    <div class="controls">
+      <div class="controls-row">
+        <button id="play-btn">▶ Play</button>
+        <button id="pause-btn">⏸ Pause</button>
+        <button id="back-10-btn">« 10s</button>
+        <button id="forward-10-btn">10s »</button>
+      </div>
+
+      <div class="controls-row">
+        <label>Speed:
+          <select id="speed-select">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+          </select>
+        </label>
+
+        <label>Volume:
+          <input id="volume-slider" type="range" min="0" max="100" value="100" />
+        </label>
+      </div>
+
+      <div class="controls-row">
+        <span id="current-time">00:00</span>
+        <input id="seek-bar" type="range" min="0" max="100" value="0" />
+        <span id="total-duration">00:00</span>
+      </div>
+    </div>
+
+    <p class="hint">
+      Example link →  https://youtu.be/dQw4w9WgXcQ  (This one always works)
+    </p>
+
+  </div>
+
+  <!-- YouTube API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
